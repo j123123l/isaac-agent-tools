@@ -1,0 +1,45 @@
+{
+  "name": "isaac-agent-tools",
+  "owner": {
+    "name": "j123123l"
+  },
+  "metadata": {
+    "description": "NVIDIA 官方 Isaac Sim／Isaac Lab skills 與 Omniverse MCP，每日跟上游更新"
+  },
+  "plugins": [
+    {
+      "name": "isaac-sim",
+      "description": "Isaac Sim official skills (isaac-sim/IsaacSim develop)",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/isaac-sim/IsaacSim.git",
+        "path": "skills",
+        "ref": "develop",
+        "sha": "c98b5ec68e131d3d53b880584e2358617474be6b"
+      },
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "isaac-lab",
+      "description": "Isaac Lab official skills (isaac-sim/IsaacLab main)",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/isaac-sim/IsaacLab.git",
+        "path": "skills",
+        "ref": "main",
+        "sha": "e94eb08be9e61ad74eef9113940d9d28ec629a4b"
+      },
+      "skills": [
+        "./user",
+        "./developer"
+      ]
+    },
+    {
+      "name": "omniverse-mcp",
+      "description": "NVIDIA kit-usd-agents MCP servers: Isaac Sim, USD Code, Kit, OmniUI",
+      "source": "./plugins/omniverse-mcp"
+    }
+  ]
+}

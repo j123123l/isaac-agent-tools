@@ -1,0 +1,23 @@
+name: update-skills
+on:
+  schedule: [{ cron: "17 19 * * *" }]   # 每天台灣時間 03:17
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: update-skills
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - id: pins
+        run: python3 scripts/update_pins.py
+        continue-on-error: true        # 一個來源失敗時，另一個仍然更新
+      - name: 有變更就推送
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "skills: 跟上游最新版"
+          git push
+      - if: steps.pins.outcome == 'failure'
+        run: exit 1                    # 讓失敗看得見（GitHub 會寄信）

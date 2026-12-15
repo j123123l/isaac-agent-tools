@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "isaac-sim": { "type": "http", "url": "${OMNIVERSE_MCP_BASE:-http://localhost}:9904/mcp" },
+    "usd-code": { "type": "http", "url": "${OMNIVERSE_MCP_BASE:-http://localhost}:9903/mcp" },
+    "kit": { "type": "http", "url": "${OMNIVERSE_MCP_BASE:-http://localhost}:9902/mcp" },
+    "omni-ui": { "type": "http", "url": "${OMNIVERSE_MCP_BASE:-http://localhost}:9901/mcp" }
+  }
+}

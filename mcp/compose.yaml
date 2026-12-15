@@ -1,0 +1,35 @@
+# 四個 NVIDIA 官方 MCP server。映像由本 repo 的 GitHub Actions 每日從上游建置。
+# server 沒有登入機制，所以預設只開給本機；改 MCP_BIND 給內網用前先確認防火牆。
+name: omniverse-mcp
+
+x-common: &common
+  restart: unless-stopped
+  pull_policy: always
+  environment:
+    # 上游索引綁定的雲端向量模型 nemotron-3-embed-1b 已於 2026-11-23 停用
+    # （kit-usd-agents issue 10），所以只用關鍵字檢索；這樣也不需要 API key。
+    OVAI_RETRIEVAL_MODE: hybrid
+    OVAI_FUSION: lexical_only
+    OVAI_RERANK: "false"
+    MCP_ISAACSIM_VERSION: ${MCP_ISAACSIM_VERSION:-6.2}
+    # 不把查詢紀錄回傳給 NVIDIA
+    KIT_MCP_DISABLE_USAGE_LOGGING: "true"
+    OMNI_UI_DISABLE_USAGE_LOGGING: "true"
+
+services:
+  omni-ui-mcp:
+    <<: *common
+    image: ${MCP_REGISTRY:-ghcr.io/j123123l}/omni-ui-mcp:latest
+    ports: ["${MCP_BIND:-127.0.0.1}:9901:9901"]
+  kit-mcp:
+    <<: *common
+    image: ${MCP_REGISTRY:-ghcr.io/j123123l}/kit-mcp:latest
+    ports: ["${MCP_BIND:-127.0.0.1}:9902:9902"]
+  usd-code-mcp:
+    <<: *common
+    image: ${MCP_REGISTRY:-ghcr.io/j123123l}/usd-code-mcp:latest
+    ports: ["${MCP_BIND:-127.0.0.1}:9903:9903"]
+  isaacsim-mcp:
+    <<: *common
+    image: ${MCP_REGISTRY:-ghcr.io/j123123l}/isaacsim-mcp:latest
+    ports: ["${MCP_BIND:-127.0.0.1}:9904:9904"]
