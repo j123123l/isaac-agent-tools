@@ -32,6 +32,9 @@ jobs:
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
           if docker manifest inspect "$IMAGE:$sha" >/dev/null 2>&1; then echo "build=false"; else echo "build=true"; fi >> "$GITHUB_OUTPUT"
       - if: steps.check.outputs.build == 'true'
+        uses: actions/setup-python@v7
+        with: { python-version: "3.13" }     # 上游限定 <3.14
+      - if: steps.check.outputs.build == 'true'
         name: 用上游腳本與 Dockerfile 建置
         run: |
           git lfs install
@@ -40,7 +43,7 @@ jobs:
           git -C src sparse-checkout set source/mcp source/aiq/ovgenai_retrieval source/aiq/${{ matrix.fns }}
           [ "$(git -C src rev-parse HEAD)" = "${{ steps.check.outputs.sha }}" ]
           rm -rf src/.git
-          pipx install poetry
+          pip install poetry build
           bash src/source/mcp/build-wheels.sh ${{ matrix.target }}
           docker build -t "$IMAGE:${{ steps.check.outputs.sha }}" -t "$IMAGE:latest" src/source/mcp/${{ matrix.dir }}
       - if: steps.check.outputs.build == 'true'
