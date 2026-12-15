@@ -49,11 +49,11 @@ jobs:
       - if: steps.check.outputs.build == 'true'
         name: 起得來才推送
         run: |
-          docker run -d --name t -p ${{ matrix.port }}:${{ matrix.port }} "$IMAGE:latest"
+          docker run -d --name mcp-check -p ${{ matrix.port }}:${{ matrix.port }} "$IMAGE:latest"
           for i in $(seq 40); do
-            s=$(docker inspect -f '{{.State.Health.Status}}' t)
+            s=$(docker inspect -f '{{.State.Health.Status}}' mcp-check)
             [ "$s" = healthy ] && break; sleep 5
           done
-          [ "$s" = healthy ] || { docker logs t; exit 1; }
+          [ "$s" = healthy ] || { docker logs mcp-check; exit 1; }
           docker push "$IMAGE:${{ steps.check.outputs.sha }}"
           docker push "$IMAGE:latest"
