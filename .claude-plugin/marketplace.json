@@ -29,7 +29,7 @@
         "url": "https://github.com/isaac-sim/IsaacLab.git",
         "path": "skills",
         "ref": "main",
-        "sha": "de5affd7a10b5e5d6a08b187e4a7a7b88eb33247"
+        "sha": "76458a614e5d15b392ddb3d49fa373bba4fda862"
       },
       "skills": [
         "./user",
