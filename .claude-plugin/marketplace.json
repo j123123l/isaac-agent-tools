@@ -15,7 +15,7 @@
         "url": "https://github.com/isaac-sim/IsaacSim.git",
         "path": "skills",
         "ref": "develop",
-        "sha": "c98b5ec68e131d3d53b880584e2358617474be6b"
+        "sha": "4195e0d8b3ab4524b2c79a4cdfea8d734c9d7f70"
       },
       "skills": [
         "./"
